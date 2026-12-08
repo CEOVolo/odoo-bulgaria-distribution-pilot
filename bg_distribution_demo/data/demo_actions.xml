@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- All quotations and orders, without the "My Quotations" filter: the demo user's home page. -->
+    <record id="action_demo_sales" model="ir.actions.act_window">
+        <field name="name">Quotations and Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph,activity</field>
+        <field name="search_view_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+        <field name="context">{}</field>
+    </record>
+    <record id="action_demo_sales_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="0"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="act_window_id" ref="action_demo_sales"/>
+    </record>
+</odoo>

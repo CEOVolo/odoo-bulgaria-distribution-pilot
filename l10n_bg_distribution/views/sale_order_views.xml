@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Credit stop on the order: a red banner with the reason; the Confirm buttons give way to
+         "Release Credit Stop" for users allowed to release it and "Request Release" for the others. -->
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.l10n_bg_distribution</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_confirm'][@id='action_confirm']" position="attributes">
+                <attribute name="invisible" add="bg_credit_stop" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_confirm'][not(@id)]" position="attributes">
+                <attribute name="invisible" add="bg_credit_stop" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_confirm'][@id='action_confirm']" position="before">
+                <button name="action_bg_release_credit_stop" type="object" string="Release Credit Stop"
+                        class="btn-danger" invisible="not bg_credit_stop"
+                        groups="l10n_bg_distribution.group_credit_stop_release,base.group_system"
+                        confirm="The customer is on credit stop. Release the stop on your responsibility?"/>
+                <button name="action_bg_request_release" type="object" string="Request Release"
+                        class="btn-secondary" invisible="not bg_credit_stop"
+                        groups="!l10n_bg_distribution.group_credit_stop_release"/>
+            </xpath>
+            <xpath expr="//div[@role='alert'][field[@name='partner_credit_warning']]" position="after">
+                <field name="bg_credit_stop" invisible="1"/>
+                <field name="bg_credit_release_uid" invisible="1"/>
+                <div class="alert alert-danger" role="alert" invisible="not bg_credit_stop">
+                    <div class="fw-bold">Credit stop: orders and deliveries for this customer are on hold</div>
+                    <field name="bg_credit_stop_reason" nolabel="1" readonly="1"/>
+                </div>
+                <div class="alert alert-info" role="status" invisible="not bg_credit_release_uid">
+                    <field name="bg_credit_release_text" nolabel="1" readonly="1"/>
+                </div>
+            </xpath>
+            <!-- the standard credit limit warning repeats the second line of the red banner -->
+            <xpath expr="//div[@role='alert'][field[@name='partner_credit_warning']]" position="attributes">
+                <attribute name="invisible" add="bg_credit_stop" separator=" or "/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

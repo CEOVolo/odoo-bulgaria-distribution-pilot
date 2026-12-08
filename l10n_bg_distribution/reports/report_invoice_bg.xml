@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Invoice in the Bulgarian form: the layout a Bulgarian accountant expects, with the
+         requisites of Art. 114(1) of the VAT Act. A separate template rather than an
+         extension of the standard one: the order of the blocks is different.
+         The text follows the language of the partner. -->
+    <template id="report_invoice_bg_document">
+        <t t-set="doc" t-value="doc.with_context(lang=lang)"/>
+        <t t-set="company" t-value="doc.company_id"/>
+        <t t-set="is_refund" t-value="doc.move_type in ('out_refund', 'in_refund')"/>
+        <t t-set="is_bill" t-value="doc.move_type in ('in_invoice', 'in_refund', 'in_receipt')"/>
+        <t t-set="supplier" t-value="doc.bg_parties()[0]"/>
+        <t t-set="recipient" t-value="doc.bg_parties()[1]"/>
+        <t t-set="bank" t-value="doc.partner_bank_id or company.partner_id.bank_ids[:1]"/>
+        <t t-set="vat_rows" t-value="doc.bg_vat_rows()"/>
+        <t t-set="cell" t-value="'border: 1px solid #000; padding: 3px;'"/>
+
+        <t t-call="web.basic_layout">
+            <div class="page" style="font-size: 11px; font-family: Arial, sans-serif;">
+
+                <!-- title -->
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 4px;">
+                    <tr>
+                        <td style="width: 50%; vertical-align: bottom;">
+                            <img t-if="company.logo and not company.uses_default_logo" t-att-src="image_data_uri(company.logo)"
+                                 style="max-height: 38px; max-width: 170px;" alt="Logo"/>
+                        </td>
+                        <td style="width: 50%; text-align: right; vertical-align: bottom;">
+                            <div style="font-size: 17px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;">
+                                <span t-if="is_refund">Credit Note</span>
+                                <span t-else="">Invoice</span>
+                            </div>
+                            <div style="font-size: 12px;">
+                                <span>No.</span> <strong t-out="doc.name"/>
+                            </div>
+                            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: .5px;">
+                                <span t-if="bg_copy">Copy</span>
+                                <span t-else="">Original</span>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- the parties -->
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid #000;">
+                    <tr>
+                        <td style="width: 50%; border-right: 1px solid #000; padding: 4px 6px; vertical-align: top;">
+                            <div style="font-weight: bold; font-size: 9px; letter-spacing: .6px; text-transform: uppercase;">Supplier</div>
+                            <div style="font-weight: bold; font-size: 12px;" t-out="supplier.name"/>
+                            <div>EIK: <span t-out="supplier.company_registry or '-'"/></div>
+                            <div>VAT No.: <span t-out="supplier.vat or '-'"/></div>
+                            <div>Address: <span t-out="', '.join(part for part in [supplier.street, ' '.join(filter(None, [supplier.zip, supplier.city])), supplier.country_id.name] if part)"/></div>
+                            <div>MOL: <span t-out="supplier.bg_mol or '-'"/></div>
+                        </td>
+                        <td style="width: 50%; padding: 4px 6px; vertical-align: top;">
+                            <div style="font-weight: bold; font-size: 9px; letter-spacing: .6px; text-transform: uppercase;">Recipient</div>
+                            <div style="font-weight: bold; font-size: 12px;" t-out="recipient.name"/>
+                            <t t-if="recipient.is_company">
+                                <div>EIK: <span t-out="recipient.company_registry or '-'"/></div>
+                                <div>VAT No.: <span t-out="recipient.vat or '-'"/></div>
+                            </t>
+                            <div t-else="">Private individual</div>
+                            <div>Address: <span t-out="', '.join(part for part in [recipient.street, ' '.join(filter(None, [recipient.zip, recipient.city])), recipient.country_id.name] if part)"/></div>
+                            <div t-if="recipient.is_company">MOL: <span t-out="recipient.bg_mol or '-'"/></div>
+                            <div t-if="not is_bill and doc.partner_id != recipient">Received by: <span t-out="doc.partner_id.name"/></div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- dates and place -->
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid #000; border-top: 0; margin-bottom: 6px;">
+                    <tr>
+                        <td style="padding: 3px 6px; border-right: 1px solid #000;">
+                            Issue date: <strong t-out="doc.invoice_date or doc.date" t-options="{'widget': 'date'}"/>
+                        </td>
+                        <td style="padding: 3px 6px; border-right: 1px solid #000;">
+                            Date of taxable event: <strong t-out="doc.bg_taxable_event_date()" t-options="{'widget': 'date'}"/>
+                        </td>
+                        <td style="padding: 3px 6px;">
+                            Place of the deal: <strong t-out="doc.bg_place_of_deal or company.city or '-'"/>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- credit note: the invoice it corrects and why -->
+                <table t-if="is_refund" style="width: 100%; border-collapse: collapse; border: 1px solid #000; margin-bottom: 6px;">
+                    <tr>
+                        <td style="width: 50%; padding: 3px 6px; border-right: 1px solid #000;">
+                            To invoice No. <strong t-out="doc.reversed_entry_id.name or '-'"/>
+                            <t t-if="doc.reversed_entry_id.invoice_date">
+                                of <strong t-out="doc.reversed_entry_id.invoice_date" t-options="{'widget': 'date'}"/>
+                            </t>
+                        </td>
+                        <td style="padding: 3px 6px;">
+                            Reason: <strong t-out="doc.bg_credit_reason or '-'"/>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- lines -->
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid #000;">
+                    <thead>
+                        <tr style="background-color: #eee; font-size: 9px; text-transform: uppercase;">
+                            <th t-att-style="cell + 'width: 22px;'">No.</th>
+                            <th t-att-style="cell + 'width: 82px;'">Code</th>
+                            <th t-att-style="cell + 'text-align: left;'">Goods / Service</th>
+                            <th t-att-style="cell + 'width: 48px;'">Unit</th>
+                            <th t-att-style="cell + 'width: 60px;'">Quantity</th>
+                            <th t-att-style="cell + 'width: 62px;'">Unit Price</th>
+                            <th t-att-style="cell + 'width: 46px;'">Disc.</th>
+                            <th t-att-style="cell + 'width: 74px;'">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="doc.bg_lines()" t-as="line">
+                            <td t-att-style="cell + 'text-align: center;'" t-out="line_index + 1"/>
+                            <td t-att-style="cell + 'white-space: nowrap; font-size: 10px;'" t-out="line.product_id.default_code or ''"/>
+                            <td t-att-style="cell" t-out="doc.bg_line_label(line)"/>
+                            <td t-att-style="cell + 'text-align: center;'" t-out="line.product_uom_id.name or ''"/>
+                            <td t-att-style="cell + 'text-align: right;'" t-out="line.quantity" t-options="{'widget': 'float', 'precision': 2}"/>
+                            <td t-att-style="cell + 'text-align: right;'" t-out="line.price_unit" t-options="{'widget': 'float', 'precision': 2}"/>
+                            <!-- no doubled percent sign in a template: the XML loader turns it into a single one -->
+                            <td t-att-style="cell + 'text-align: right;'" t-out="('%g' % line.discount) + ' %' if line.discount else ''"/>
+                            <td t-att-style="cell + 'text-align: right;'" t-out="line.price_subtotal"
+                                t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- totals -->
+                <table style="width: 100%; border-collapse: collapse; margin-top: 6px;">
+                    <tr>
+                        <td style="width: 58%; vertical-align: top; padding-right: 8px;">
+                            <div>Payment method: <strong t-field="doc.bg_payment_method"/></div>
+                            <div t-if="doc.invoice_date_due and not is_refund">
+                                Due date: <strong t-out="doc.invoice_date_due" t-options="{'widget': 'date'}"/>
+                            </div>
+                            <div t-if="bank and not is_bill">
+                                <t t-if="bank.bank_id">Bank: <t t-out="bank.bank_id.name"/><t t-if="bank.bank_id.bic" t-out="', BIC ' + bank.bank_id.bic"/></t>
+                                <div>IBAN: <strong t-out="bank.acc_number"/></div>
+                            </div>
+                            <div t-if="doc.bg_is_cash_basis()" style="margin-top: 4px; font-weight: bold; font-size: 12px;">
+                                Cash accounting
+                            </div>
+                            <div t-if="doc.bg_vat_ground" style="margin-top: 4px;">
+                                Ground for not charging VAT: <strong t-out="doc.bg_vat_ground"/>
+                            </div>
+                        </td>
+                        <td style="width: 42%; vertical-align: top;">
+                            <table style="width: 100%; border-collapse: collapse; border: 1px solid #000;">
+                                <tr>
+                                    <td style="border-bottom: 1px solid #ccc; padding: 3px 6px;">Tax base</td>
+                                    <td style="border-bottom: 1px solid #ccc; padding: 3px 6px; text-align: right;"
+                                        t-out="doc.amount_untaxed" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                </tr>
+                                <tr t-foreach="vat_rows" t-as="vat">
+                                    <td style="border-bottom: 1px solid #ccc; padding: 3px 6px;" t-out="vat[0]"/>
+                                    <td style="border-bottom: 1px solid #ccc; padding: 3px 6px; text-align: right;"
+                                        t-out="vat[1]" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                </tr>
+                                <tr t-if="not vat_rows">
+                                    <td style="border-bottom: 1px solid #ccc; padding: 3px 6px;">VAT not charged</td>
+                                    <td style="border-bottom: 1px solid #ccc; padding: 3px 6px; text-align: right;"
+                                        t-out="0.0" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                </tr>
+                                <tr style="background-color: #eee;">
+                                    <td style="padding: 4px 6px; font-weight: bold; text-transform: uppercase;">
+                                        <t t-if="is_refund">Amount to refund</t>
+                                        <t t-else="">Amount due</t>
+                                    </td>
+                                    <td style="padding: 4px 6px; text-align: right; font-weight: bold; font-size: 13px;"
+                                        t-out="doc.amount_total" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="border: 1px solid #000; padding: 3px 6px; margin-top: 6px;">
+                    In words: <em t-out="doc.currency_id.amount_to_text(doc.amount_total)"/>
+                </div>
+
+                <div t-if="not is_html_empty(doc.narration)" style="margin-top: 5px; font-size: 10px;">
+                    <strong>Note:</strong> <span t-field="doc.narration"/>
+                </div>
+
+                <!-- signatures -->
+                <table style="width: 100%; border-collapse: collapse; margin-top: 26px;">
+                    <tr>
+                        <td style="width: 50%; padding-right: 20px;">
+                            <div style="border-top: 1px solid #000; padding-top: 3px;">
+                                Prepared by: <span t-out="doc.bg_author()"/>
+                            </div>
+                        </td>
+                        <td style="width: 50%;">
+                            <div style="border-top: 1px solid #000; padding-top: 3px;">
+                                Received by: <span t-out="recipient.bg_mol if recipient.is_company else recipient.name"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="margin-top: 10px; font-size: 9px; color: #555;">
+                    <t t-if="is_refund">Credit note issued under Art. 115 in connection with Art. 114(1) of the VAT Act.</t>
+                    <t t-else="">Invoice issued under Art. 113 of the VAT Act; its requisites follow Art. 114(1) of the VAT Act.</t>
+                </div>
+            </div>
+
+            <div class="footer" style="font-size: 9px; color: #555; border-top: 1px solid #ccc; padding-top: 3px;">
+                <table style="width: 100%;">
+                    <tr>
+                        <td t-out="company.name"/>
+                        <td style="text-align: right;">Page <span class="page"/> of <span class="topage"/></td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_invoice_bg">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="lang" t-value="doc.bg_report_lang()"/>
+                <t t-call="l10n_bg_distribution.report_invoice_bg_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_invoice_bg_copy">
+        <t t-set="bg_copy" t-value="True"/>
+        <t t-call="l10n_bg_distribution.report_invoice_bg"/>
+    </template>
+
+    <record id="action_report_invoice_bg" model="ir.actions.report">
+        <field name="name">Invoice (Bulgarian form)</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_bg_distribution.report_invoice_bg</field>
+        <field name="report_file">l10n_bg_distribution.report_invoice_bg</field>
+        <field name="print_report_name">(object.move_type in ('out_refund', 'in_refund') and 'Credit Note ' or 'Invoice ') + (object.name or '')</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="domain" eval="[('move_type', 'in', ('out_invoice', 'out_refund')), ('country_code', '=', 'BG')]"/>
+    </record>
+
+    <record id="action_report_invoice_bg_copy" model="ir.actions.report">
+        <field name="name">Invoice Copy (Bulgarian form)</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_bg_distribution.report_invoice_bg_copy</field>
+        <field name="report_file">l10n_bg_distribution.report_invoice_bg_copy</field>
+        <field name="print_report_name">(object.move_type in ('out_refund', 'in_refund') and 'Credit Note ' or 'Invoice ') + (object.name or '') + ' (copy)'</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="domain" eval="[('move_type', 'in', ('out_invoice', 'out_refund')), ('country_code', '=', 'BG')]"/>
+    </record>
+
+</odoo>

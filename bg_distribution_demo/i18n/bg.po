@@ -1,0 +1,151 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bg_distribution_demo
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260518\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 13:15+0000\n"
+"PO-Revision-Date: 2026-12-08 13:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: bg\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "10 damaged plasterboard sheets returned"
+msgstr "Върнати 10 бр. повредени гипсокартонени плоскости"
+
+#. module: bg_distribution_demo
+#: model:ir.model,name:bg_distribution_demo.model_bg_distribution_demo_seed
+msgid "Bulgarian Distribution Demo Data"
+msgstr "Демо данни за дистрибуция в България"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Crane unloading"
+msgstr "Разтоварване с кран"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Current Account"
+msgstr "Разплащателна сметка"
+
+#. module: bg_distribution_demo
+#: model:ir.model.fields,field_description:bg_distribution_demo.field_bg_distribution_demo_seed__display_name
+msgid "Display Name"
+msgstr "Име за показване"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Gipsaro moisture-resistant plasterboard 12.5 mm, 1200 x 2500 mm"
+msgstr "Гипсокартон Gipsaro влагоустойчив 12,5 мм, 1200 x 2500 мм"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Gipsaro standard plasterboard 12.5 mm, 1200 x 2500 mm"
+msgstr "Гипсокартон Gipsaro стандартен 12,5 мм, 1200 x 2500 мм"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Hydrava Flex waterproofing membrane, 20 kg"
+msgstr "Хидроизолация Hydrava Flex, 20 кг"
+
+#. module: bg_distribution_demo
+#: model:ir.model.fields,field_description:bg_distribution_demo.field_bg_distribution_demo_seed__id
+msgid "ID"
+msgstr "ID"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Isolva EPS 80 facade insulation board, 100 mm"
+msgstr "Фасаден EPS Isolva 80, 100 мм"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Isolva mineral wool roll, 50 mm, 12 m2"
+msgstr "Минерална вата Isolva, ролка 50 мм, 12 м2"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Main Cash Desk"
+msgstr "Централна каса"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Mixtera GP-30 gypsum plaster, 30 kg"
+msgstr "Гипсова мазилка Mixtera GP-30, 30 кг"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Mixtera SL-20 self-levelling screed, 25 kg"
+msgstr "Саморазливна замазка Mixtera SL-20, 25 кг"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Mixtera TA-25 tile adhesive, 25 kg"
+msgstr "Лепило за плочки Mixtera TA-25, 25 кг"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Payment terms: %s"
+msgstr "Условия за плащане: %s"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Profilen CD 60 ceiling profile, 3 m"
+msgstr "Профил за окачен таван Profilen CD 60, 3 м"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Profilen CW 50 stud profile, 3 m"
+msgstr "Профил Profilen CW 50, 3 м"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Profilen UW 50 track profile, 3 m"
+msgstr "Профил Profilen UW 50, 3 м"
+
+#. module: bg_distribution_demo
+#: model:ir.actions.act_window,name:bg_distribution_demo.action_demo_sales
+msgid "Quotations and Orders"
+msgstr "Оферти и поръчки"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Truck delivery within Sofia"
+msgstr "Доставка с камион в рамките на София"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Velcem CEM II 32.5 cement, 25 kg bag"
+msgstr "Цимент Velcem CEM II 32,5, чувал 25 кг"
+
+#. module: bg_distribution_demo
+#. odoo-python
+#: code:addons/bg_distribution_demo/models/demo_seed.py:0
+msgid "Velcem CEM II 42.5 cement, 25 kg bag"
+msgstr "Цимент Velcem CEM II 42,5, чувал 25 кг"

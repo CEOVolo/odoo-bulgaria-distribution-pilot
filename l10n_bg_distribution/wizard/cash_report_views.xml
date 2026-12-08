@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bg_cash_report_form" model="ir.ui.view">
+        <field name="name">bg.cash.report.form</field>
+        <field name="model">bg.cash.report</field>
+        <field name="arch" type="xml">
+            <form string="Cash Book and Daily Cash Summary">
+                <group>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="journal_ids" widget="many2many_tags" placeholder="All cash desks and banks"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_day_summary" string="Daily Cash Summary" type="object" class="btn-primary"/>
+                    <button name="action_cash_book" string="Cash Book" type="object" class="btn-secondary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bg_cash_report" model="ir.actions.act_window">
+        <field name="name">Cash Book and Daily Cash Summary</field>
+        <field name="res_model">bg.cash.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_bg_cash_report"
+              name="Cash Book and Daily Summary"
+              parent="account.menu_finance_reports"
+              action="action_bg_cash_report"
+              sequence="95"/>
+</odoo>

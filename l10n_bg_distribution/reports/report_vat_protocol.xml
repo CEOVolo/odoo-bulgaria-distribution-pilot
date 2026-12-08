@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Protocol under Art. 117(2) of the VAT Act: the company charges itself the VAT of a
+         vendor bill (intra-Community acquisition, service from abroad, Art. 163a). An internal
+         document of the company: printed in the company's language. -->
+    <template id="report_vat_protocol_document">
+        <t t-set="doc" t-value="doc.with_context(lang=lang)"/>
+        <t t-set="company" t-value="doc.company_id"/>
+        <t t-set="supplier" t-value="doc.partner_id.commercial_partner_id"/>
+        <t t-set="rows" t-value="doc.bg_tax_summary()"/>
+        <t t-call="web.basic_layout">
+            <div class="page" style="font-size: 13px;">
+
+                <div class="text-center mb-3" style="border-bottom: 2px solid #000; padding-bottom: 6px;">
+                    <h4 class="m-0" style="text-transform: uppercase;">
+                        <span>Protocol No.</span> <span t-out="doc.bg_protocol_no or doc.name"/>
+                    </h4>
+                    <div>under Art. 117(2) of the VAT Act</div>
+                    <div>
+                        Date: <span t-out="doc.invoice_date or doc.date" t-options="{'widget': 'date'}"/><span t-if="company.city" t-out="', ' + company.city"/>
+                    </div>
+                </div>
+
+                <table class="table table-sm" style="border: 1px solid #000;">
+                    <tbody>
+                        <tr>
+                            <td style="width: 38%;">Issued by (recipient of the supply):</td>
+                            <td>
+                                <strong t-out="company.name"/>
+                                <div>EIK: <span t-out="company.company_registry or '-'"/></div>
+                                <div>VAT No.: <span t-out="company.vat or '-'"/></div>
+                                <div t-out="', '.join(part for part in [company.street, company.city] if part)"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Supplier:</td>
+                            <td>
+                                <strong t-out="supplier.name"/>
+                                <div>VAT No.: <span t-out="supplier.vat or '-'"/></div>
+                                <div>Country: <span t-out="supplier.country_id.name or '-'"/></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Document on which the tax is charged:</td>
+                            <td>
+                                <div>Invoice No.: <span t-out="doc.ref or doc.name"/></div>
+                                <div>Invoice date: <span t-out="doc.invoice_date or doc.date" t-options="{'widget': 'date'}"/></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Date of taxable event:</td>
+                            <td t-out="doc.bg_taxable_event_date()" t-options="{'widget': 'date'}"/>
+                        </tr>
+                        <tr>
+                            <td>Ground for charging the tax:</td>
+                            <td><strong t-field="doc.bg_protocol_ground"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="table table-sm mt-2" style="border: 1px solid #000;">
+                    <thead>
+                        <tr>
+                            <th style="background-color: #f8f9fa;">Supply</th>
+                            <th class="text-end" style="background-color: #f8f9fa;">Tax base</th>
+                            <th class="text-center" style="background-color: #f8f9fa;">Rate</th>
+                            <th class="text-end" style="background-color: #f8f9fa;">VAT charged</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="rows" t-as="row">
+                            <td>Goods and services of the invoice</td>
+                            <td class="text-end" t-out="row[1]" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                            <td class="text-center" t-out="('%g' % row[0]) + ' %'"/>
+                            <td class="text-end" t-out="row[2]" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td><strong>Total</strong></td>
+                            <td class="text-end"><strong t-out="sum(row[1] for row in rows)" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/></td>
+                            <td/>
+                            <td class="text-end"><strong t-out="sum(row[2] for row in rows)" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/></td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <p class="mt-3" style="font-size: 12px;">The tax charged is entered in the sales ledger and, in the same tax period, deducted as tax credit in the purchase ledger.</p>
+
+                <div class="row mt-5">
+                    <div class="col-6">
+                        <div style="border-top: 1px solid #000; padding-top: 3px;">Prepared by</div>
+                    </div>
+                    <div class="col-6">
+                        <div style="border-top: 1px solid #000; padding-top: 3px;">Manager</div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_vat_protocol">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="lang" t-value="doc.company_id.partner_id.lang or doc.env.lang"/>
+                <t t-call="l10n_bg_distribution.report_vat_protocol_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_vat_protocol" model="ir.actions.report">
+        <field name="name">VAT Protocol (Art. 117)</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_bg_distribution.report_vat_protocol</field>
+        <field name="report_file">l10n_bg_distribution.report_vat_protocol</field>
+        <field name="print_report_name">'VAT Protocol ' + (object.bg_protocol_no or object.name or '')</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="domain" eval="[('bg_is_reverse_charge', '=', True), ('state', '=', 'posted')]"/>
+    </record>
+
+</odoo>

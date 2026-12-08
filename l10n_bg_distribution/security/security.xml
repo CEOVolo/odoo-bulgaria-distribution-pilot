@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_credit_stop" model="res.groups.privilege">
+        <field name="name">Credit Stop</field>
+        <field name="sequence">40</field>
+        <field name="category_id" ref="base.module_category_sales"/>
+    </record>
+
+    <!-- Confirms orders and validates deliveries of customers on credit stop.
+         Every accounting administrator has it. -->
+    <record id="group_credit_stop_release" model="res.groups">
+        <field name="name">Release Credit Stop</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_credit_stop"/>
+        <field name="comment">Can release the credit stop of a customer with overdue invoices or over the credit limit.</field>
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
+        <field name="implied_by_ids" eval="[Command.link(ref('account.group_account_manager'))]"/>
+    </record>
+</odoo>

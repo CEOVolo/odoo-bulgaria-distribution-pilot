@@ -1,0 +1,1306 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_bg_distribution
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260518\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 13:15+0000\n"
+"PO-Revision-Date: 2026-12-08 13:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,print_report_name:l10n_bg_distribution.action_report_cash_book
+msgid "'Cash Book'"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,print_report_name:l10n_bg_distribution.action_report_day_summary
+msgid "'Daily Cash Summary'"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,print_report_name:l10n_bg_distribution.action_report_vat_protocol
+msgid "'VAT Protocol ' + (object.bg_protocol_no or object.name or '')"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,print_report_name:l10n_bg_distribution.action_report_invoice_bg
+msgid ""
+"(object.move_type in ('out_refund', 'in_refund') and 'Credit Note ' or "
+"'Invoice ') + (object.name or '')"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,print_report_name:l10n_bg_distribution.action_report_invoice_bg_copy
+msgid ""
+"(object.move_type in ('out_refund', 'in_refund') and 'Credit Note ' or "
+"'Invoice ') + (object.name or '') + ' (copy)'"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,print_report_name:l10n_bg_distribution.action_report_cash_order
+msgid ""
+"(object.payment_type == 'inbound' and 'Cash Receipt Order ' or 'Cash Payment"
+" Order ') + (object.bg_cash_order_no or object.name or '')"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid ", EIK"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid ", VAT No."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "<em>No receipts or payments in the period.</em>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "<em>Opening balance</em>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "<span>No.</span>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "<span>Protocol No.</span>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<span>Remaining quantities not yet delivered:</span>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "<strong>Closing balance</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Contact</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Customer</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+msgid "<strong>Date of Taxable Event</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Delivery Address</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "<strong>Note:</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Operator:</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Order</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Ordered</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Shipping Date</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "<strong>Total available</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "<strong>Total</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Vendor Address</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Warehouse Address</strong>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/report.py:0
+msgid ""
+"A VAT protocol is printed only for posted vendor bills with self-assessed "
+"VAT: %s"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/report.py:0
+msgid "A cash order is printed only for payments in a cash journal: %s"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Account"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_account_move_reversal
+msgid "Account Move Reversal"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Address:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_bg_cash_report_form
+msgid "All cash desks and banks"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Amount"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Amount due"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__bg_amount_words
+msgid "Amount in Words"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Amount to refund"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Amount:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Art. 140, 146 and 173 of the VAT Act: zero rate"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Art. 141 of Directive 2006/112/EC: triangular transaction"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_protocol_ground__art163a
+msgid "Art. 163a(2) of the VAT Act: reverse charge"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid ""
+"Art. 21(2) of the VAT Act: place of supply outside Bulgaria, reverse charge"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Art. 28 of the VAT Act: export of goods outside the EU"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Art. 38(1) of the VAT Act: exempt supply"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Art. 53(1) of the VAT Act: intra-Community supply"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_protocol_ground__import
+msgid "Art. 57 of the VAT Act: import"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Art. 82(2) of the VAT Act: the tax is charged by the recipient"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_protocol_ground__service
+msgid ""
+"Art. 82(2)(3) of the VAT Act: service from a supplier established abroad"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_protocol_ground__ica
+msgid ""
+"Art. 84 in connection with Art. 82(2)(3) of the VAT Act: intra-Community "
+"acquisition"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__bg_annex
+msgid "Attached Documents"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Attached documents:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "Balance"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_payment_method__bank
+msgid "Bank transfer"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Bank:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__bg_basis
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "Basis"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Basis:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:res.groups,comment:l10n_bg_distribution.group_credit_stop_release
+msgid ""
+"Can release the credit stop of a customer with overdue invoices or over the "
+"credit limit."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_bg_cash_report_form
+msgid "Cancel"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_payment_method__card
+msgid "Card"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_payment_method__cash
+msgid "Cash"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,name:l10n_bg_distribution.action_report_cash_book
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_bg_cash_report_form
+msgid "Cash Book"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.act_window,name:l10n_bg_distribution.action_bg_cash_report
+#: model:ir.model,name:l10n_bg_distribution.model_bg_cash_report
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_bg_cash_report_form
+msgid "Cash Book and Daily Cash Summary"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.ui.menu,name:l10n_bg_distribution.menu_bg_cash_report
+msgid "Cash Book and Daily Summary"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__journal_ids
+msgid "Cash Desks and Banks"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,name:l10n_bg_distribution.action_report_cash_order
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_account_payment_form
+msgid "Cash Order"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__bg_cash_order_no
+msgid "Cash Order No."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__bg_is_cash
+msgid "Cash Payment"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Cash Payment Order"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Cash Receipt Order"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_report_l10n_bg_distribution_report_cash_order
+msgid "Cash Receipt and Payment Order"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Cash accounting"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Cash desk / bank account"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Cash desk:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_payment_method__cod
+msgid "Cash on delivery"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Cashier"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Chief accountant"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Closing balance"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Code"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Copy"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Country:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Credit"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Credit Note"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_credit_reason
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_credit_reason
+msgid "Credit Note Reason"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__bg_credit_stop
+#: model:res.groups.privilege,name:l10n_bg_distribution.res_groups_privilege_credit_stop
+msgid "Credit Stop"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__bg_credit_stop_reason
+msgid "Credit Stop Reason"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__bg_credit_release_text
+msgid "Credit Stop Release"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__bg_credit_release_uid
+msgid "Credit Stop Released By"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__bg_credit_release_date
+msgid "Credit Stop Released On"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid ""
+"Credit limit %(limit)s: debt %(debt)s + this order %(order)s = %(total)s."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid ""
+"Credit note issued under Art. 115 in connection with Art. 114(1) of the VAT "
+"Act."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid "Credit stop released"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid "Credit stop released by %(user)s on %(date)s."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid "Credit stop released by %s"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_order_form
+msgid "Credit stop: orders and deliveries for this customer are on hold"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_res_currency
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,name:l10n_bg_distribution.action_report_day_summary
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_bg_cash_report_form
+msgid "Daily Cash Summary"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "Date"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Date of taxable event:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Date:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Debit"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/stock_picking.py:0
+msgid ""
+"Delivery %(picking)s is stopped: the customer is on credit stop.\n"
+"\n"
+"%(reason)s"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/stock_picking.py:0
+msgid "Delivery Note"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Delivery or invoice date"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Disbursements"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Disc."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move_reversal__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_tax__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_report_l10n_bg_distribution_report_cash_order__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_report_l10n_bg_distribution_report_vat_protocol__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_currency__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_partner__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_inventory_adjustment_name__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_picking_type__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "Document"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Document on which the tax is charged:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_payment__bg_annex
+msgid "Documents attached to the cash order."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Due date:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/res_partner.py:0
+msgid "EIK"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "EIK:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__date_from
+msgid "From"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Goods / Service"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/stock_picking.py:0
+msgid "Goods Receipt Note"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Goods and services of the invoice"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Ground for charging the tax:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Ground for not charging VAT:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "IBAN:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move_reversal__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_tax__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_report_l10n_bg_distribution_report_cash_order__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_report_l10n_bg_distribution_report_vat_protocol__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_currency__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_partner__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_inventory_adjustment_name__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_picking__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_picking_type__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_payment__bg_id_document
+msgid ""
+"Identity document of the person who receives the money; printed on the cash "
+"payment order."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Identity document:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "In words:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/stock_picking.py:0
+msgid "Internal Move"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_stock_inventory_adjustment_name
+msgid "Inventory Adjustment Reference / Reason"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_inventory_adjustment_name__inventory_adjustment_name
+msgid "Inventory Reason"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Invoice"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,name:l10n_bg_distribution.action_report_invoice_bg
+msgid "Invoice (Bulgarian form)"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,name:l10n_bg_distribution.action_report_invoice_bg_copy
+msgid "Invoice Copy (Bulgarian form)"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Invoice No.:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Invoice date:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid ""
+"Invoice issued under Art. 113 of the VAT Act; its requisites follow Art. "
+"114(1) of the VAT Act."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.sale_order_portal_content
+msgid "Invoicing and Shipping Address"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Issue date:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Issued by (recipient of the supply):"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.sale_order_portal_content_sale_stock
+msgid "Last Delivery Orders"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_bg_cash_report__journal_ids
+msgid "Leave empty for all cash desks and bank accounts."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_bank_statement_line__bg_vat_ground
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_move__bg_vat_ground
+msgid ""
+"Legal ground printed when no VAT is charged (Art. 114(1)(12) of the VAT "
+"Act)."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Logo"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+msgid "MOL:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Manager"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_vat_ground
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_vat_ground
+msgid "No-VAT Ground"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "No."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_bank_statement_line__bg_protocol_no
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_move__bg_protocol_no
+msgid ""
+"Number of the protocol under Art. 117 of the VAT Act, given when the bill is"
+" posted."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid "Only a user allowed to release the credit stop can do this."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Opening balance"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid ""
+"Order %(order)s is not confirmed: the customer is on credit stop.\n"
+"\n"
+"%(reason)s\n"
+"\n"
+"The button \"Request Release\" asks a user who can release the stop."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Original"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid ""
+"Overdue debt %(amount)s: the oldest invoice was due on %(date)s (%(days)s "
+"days ago)."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.external_layout_standard
+msgid "Page <span class=\"page\"/> / <span class=\"topage\"/>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Page <span class=\"page\"/> of <span class=\"topage\"/>"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Paid in by"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Paid to:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "Partner"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_payment_method
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_payment_method
+msgid "Payment Method (BG)"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Payment method:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Payment of invoice No."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_account_payment
+msgid "Payments"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Period:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_res_company__bg_mol
+#: model:ir.model.fields,help:l10n_bg_distribution.field_res_partner__bg_mol
+#: model:ir.model.fields,help:l10n_bg_distribution.field_res_users__bg_mol
+msgid ""
+"Person legally responsible for the company (MOL). Bulgarian invoices print "
+"it for both parties."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/stock_inventory.py:0
+msgid "Physical Inventory %(date)s"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_stock_picking_type
+msgid "Picking Type"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_place_of_deal
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_place_of_deal
+msgid "Place of the Deal"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Place of the deal:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Prepared by"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Prepared by:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_bank_statement_line__bg_payment_method
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_move__bg_payment_method
+msgid ""
+"Printed on the Bulgarian invoice. Follows the journal of the actual payment:"
+" a cash journal gives Cash, any other journal Bank transfer."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_bank_statement_line__bg_place_of_deal
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_move__bg_place_of_deal
+msgid "Printed on the Bulgarian invoice; the city of the company by default."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+msgid "Private individual"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_protocol_ground
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_protocol_ground
+msgid "Protocol Ground"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Quantity"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Rate"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Reason:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Receipts"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Received by"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Received by:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Received from:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+msgid "Recipient"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__bg_id_document
+msgid "Recipient ID Document"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.sale_order_portal_template
+msgid "Reject This Quotation"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:res.groups,name:l10n_bg_distribution.group_credit_stop_release
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_order_form
+msgid "Release Credit Stop"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid "Release the credit stop of %s"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_order_form
+msgid "Request Release"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid "Request sent: %s has an activity to release the credit stop."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_company__bg_mol
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_partner__bg_mol
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_users__bg_mol
+msgid "Responsible Person (MOL)"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.sale_order_portal_content
+msgid "Sale Information"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_is_reverse_charge
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_is_reverse_charge
+msgid "Self-assessed VAT"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+msgid "Supplier"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Supplier:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Supply"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_account_tax
+msgid "Tax"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Tax base"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/res_partner.py:0
+msgid ""
+"The EIK %(eik)s of %(partner)s is not valid: it must have 9 digits (13 for a"
+" branch) and a correct check digit."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/res_partner.py:0
+msgid ""
+"The VAT number %(vat)s of %(partner)s does not match its EIK %(eik)s: the "
+"VAT number of a Bulgarian company is BG followed by the EIK."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_sale_order__bg_credit_stop
+msgid ""
+"The customer has overdue invoices or goes over the credit limit with this "
+"order: only a user allowed to release the credit stop can confirm it."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_order_form
+msgid ""
+"The customer is on credit stop. Release the stop on your responsibility?"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid ""
+"The tax charged is entered in the sales ledger and, in the same tax period, "
+"deducted as tax credit in the purchase ledger."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__date_to
+msgid "To"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "To invoice No."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Unit"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Unit Price"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "VAT No.:"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,name:l10n_bg_distribution.action_report_vat_protocol
+msgid "VAT Protocol (Art. 117)"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_protocol_no
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_protocol_no
+msgid "VAT Protocol No."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_report_l10n_bg_distribution_report_vat_protocol
+msgid "VAT Protocol under Art. 117 of the VAT Act"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "VAT charged"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "VAT not charged"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_bank_statement_line__bg_is_reverse_charge
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_move__bg_is_reverse_charge
+msgid ""
+"Vendor bill with a tax the company charges and deducts itself: it needs a "
+"protocol under Art. 117 of the VAT Act."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_payment__bg_basis
+msgid "What the money is for; printed on the cash order."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_bank_statement_line__bg_credit_reason
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_move__bg_credit_reason
+msgid ""
+"Why the invoiced amount is reduced (Art. 115 of the VAT Act); printed on the"
+" credit note."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Zero rate under the VAT Act"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_account_payment_form
+msgid "e.g. ID card No. ..."
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_account_payment_form
+msgid "e.g. Payment of invoice 0000000012"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_move_form
+msgid "e.g. returned goods"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "of"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "under Art. 117(2) of the VAT Act"
+msgstr ""

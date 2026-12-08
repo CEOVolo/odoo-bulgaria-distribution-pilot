@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Cash book: every receipt and payment of each cash desk with the running balance. -->
+    <template id="report_cash_book_document">
+        <t t-set="doc" t-value="doc.with_context(lang=lang)"/>
+        <t t-set="company" t-value="doc.company_id"/>
+        <t t-set="currency" t-value="company.currency_id"/>
+        <t t-call="web.basic_layout">
+            <div class="page" style="font-size: 12px;">
+                <div class="text-center mb-3">
+                    <h4 class="m-0" style="text-transform: uppercase;">Cash Book</h4>
+                    <div><strong t-out="company.name"/></div>
+                    <div>EIK: <span t-out="company.company_registry or '-'"/></div>
+                    <div>
+                        Period: <span t-out="doc.date_from" t-options="{'widget': 'date'}"/><span t-out="' - '"/><span t-out="doc.date_to" t-options="{'widget': 'date'}"/>
+                    </div>
+                </div>
+
+                <t t-foreach="doc.bg_journals()" t-as="journal">
+                    <t t-set="rows" t-value="doc.bg_book_rows(journal)"/>
+                    <h6 class="mt-3 mb-1" style="border-bottom: 1px solid #000;">
+                        <span t-out="journal.name"/>
+                        <span style="font-weight: normal;" t-out="' (%s)' % journal.default_account_id.code"/>
+                    </h6>
+                    <table class="table table-sm" style="border: 1px solid #dee2e6;">
+                        <thead>
+                            <tr>
+                                <th style="background-color: #f8f9fa;">Date</th>
+                                <th style="background-color: #f8f9fa;">Document</th>
+                                <th style="background-color: #f8f9fa;">Partner</th>
+                                <th style="background-color: #f8f9fa;">Basis</th>
+                                <th class="text-end" style="background-color: #f8f9fa;">Receipts</th>
+                                <th class="text-end" style="background-color: #f8f9fa;">Disbursements</th>
+                                <th class="text-end" style="background-color: #f8f9fa;">Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="6"><em>Opening balance</em></td>
+                                <td class="text-end">
+                                    <strong t-out="doc.bg_opening(journal)" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                </td>
+                            </tr>
+                            <tr t-foreach="rows" t-as="row">
+                                <td t-out="row['date']" t-options="{'widget': 'date'}"/>
+                                <td t-out="row['document']"/>
+                                <td t-out="row['partner']"/>
+                                <td t-out="row['label']"/>
+                                <td class="text-end">
+                                    <span t-if="row['debit']" t-out="row['debit']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                </td>
+                                <td class="text-end">
+                                    <span t-if="row['credit']" t-out="row['credit']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                </td>
+                                <td class="text-end" t-out="row['balance']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            </tr>
+                            <tr t-if="not rows">
+                                <td colspan="7"><em>No receipts or payments in the period.</em></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="6"><strong>Closing balance</strong></td>
+                                <td class="text-end">
+                                    <strong t-out="doc.bg_closing(journal)" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </t>
+
+                <div class="row mt-5">
+                    <div class="col-6">
+                        <div style="border-top: 1px solid #000; padding-top: 3px;">Cashier</div>
+                    </div>
+                    <div class="col-6">
+                        <div style="border-top: 1px solid #000; padding-top: 3px;">Chief accountant</div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_cash_book">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="lang" t-value="doc.bg_report_lang()"/>
+                <t t-call="l10n_bg_distribution.report_cash_book_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_cash_book" model="ir.actions.report">
+        <field name="name">Cash Book</field>
+        <field name="model">bg.cash.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_bg_distribution.report_cash_book</field>
+        <field name="report_file">l10n_bg_distribution.report_cash_book</field>
+        <field name="print_report_name">'Cash Book'</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Cash receipt order / cash payment order, in the language of the partner. -->
+    <template id="report_cash_order_document">
+        <t t-set="doc" t-value="doc.with_context(lang=lang)"/>
+        <t t-set="is_in" t-value="doc.payment_type == 'inbound'"/>
+        <t t-set="company" t-value="doc.company_id"/>
+        <!-- the person who pays or receives the money, not the parent company -->
+        <t t-set="person" t-value="doc.partner_id"/>
+        <t t-set="legal" t-value="doc.partner_id.commercial_partner_id"/>
+        <!-- without a basis typed by the cashier, the paid invoices are the basis -->
+        <t t-set="invoice_numbers" t-value="doc.bg_paid_documents()"/>
+        <t t-call="web.basic_layout">
+            <div class="page" style="font-size: 13px;">
+
+                <div class="row mb-2">
+                    <div class="col-7">
+                        <strong t-out="company.name"/>
+                        <div>EIK: <span t-out="company.company_registry or '-'"/></div>
+                        <div>VAT No.: <span t-out="company.vat or '-'"/></div>
+                        <div t-out="', '.join(part for part in [company.street, company.city] if part)"/>
+                    </div>
+                    <div class="col-5 text-end">
+                        <div>Cash desk: <strong t-out="doc.journal_id.name"/></div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-3 mb-3" style="border-top: 2px solid #000; border-bottom: 2px solid #000; padding: 6px 0;">
+                    <h4 class="m-0" style="letter-spacing: 1px; text-transform: uppercase;">
+                        <span t-if="is_in">Cash Receipt Order</span>
+                        <span t-else="">Cash Payment Order</span>
+                        <span>No.</span> <span t-out="doc.bg_cash_order_no or doc.name"/>
+                    </h4>
+                    <div>Date: <span t-out="doc.date" t-options="{'widget': 'date'}"/></div>
+                </div>
+
+                <table class="table table-sm" style="border: 1px solid #000;">
+                    <tbody>
+                        <tr>
+                            <td style="width: 32%;">
+                                <span t-if="is_in">Received from:</span>
+                                <span t-else="">Paid to:</span>
+                            </td>
+                            <!-- one line: whitespace between the elements would print before the commas -->
+                            <td><strong t-out="person.name or ''"/><t t-if="legal != company.partner_id"><span t-if="legal.company_registry">, EIK <t t-out="legal.company_registry"/></span><span t-if="legal.vat">, VAT No. <t t-out="legal.vat"/></span></t><span t-if="person.function" t-out="' (%s)' % person.function"/></td>
+                        </tr>
+                        <tr t-if="not is_in and doc.bg_id_document">
+                            <td>Identity document:</td>
+                            <td t-out="doc.bg_id_document"/>
+                        </tr>
+                        <tr>
+                            <td>Amount:</td>
+                            <td><strong t-out="doc.amount" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td>
+                        </tr>
+                        <tr>
+                            <td>In words:</td>
+                            <td><em t-out="doc.bg_amount_words"/></td>
+                        </tr>
+                        <tr>
+                            <td>Basis:</td>
+                            <td>
+                                <t t-if="doc.bg_basis" t-out="doc.bg_basis"/>
+                                <t t-elif="invoice_numbers">Payment of invoice No. <t t-out="invoice_numbers"/></t>
+                                <t t-else="" t-out="doc.memo or ''"/>
+                            </td>
+                        </tr>
+                        <tr t-if="doc.bg_annex">
+                            <td>Attached documents:</td>
+                            <td t-out="doc.bg_annex"/>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="table table-sm mt-2" style="border: 1px solid #dee2e6;" t-if="doc.move_id">
+                    <thead>
+                        <tr>
+                            <th style="background-color: #f8f9fa;">Account</th>
+                            <th class="text-end" style="background-color: #f8f9fa;">Debit</th>
+                            <th class="text-end" style="background-color: #f8f9fa;">Credit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="doc.move_id.line_ids" t-as="line">
+                            <td><span t-out="line.account_id.code"/> <span t-out="line.account_id.name"/></td>
+                            <td class="text-end" t-out="line.debit" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                            <td class="text-end" t-out="line.credit" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="row mt-5">
+                    <div class="col-4">
+                        <div style="border-top: 1px solid #000; padding-top: 3px;">Manager</div>
+                    </div>
+                    <div class="col-4">
+                        <div style="border-top: 1px solid #000; padding-top: 3px;">Chief accountant</div>
+                    </div>
+                    <div class="col-4">
+                        <div style="border-top: 1px solid #000; padding-top: 3px;">Cashier</div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-6">
+                        <div style="border-top: 1px solid #000; padding-top: 3px;">
+                            <span t-if="is_in">Paid in by</span>
+                            <span t-else="">Received by</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_cash_order">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="lang" t-value="doc.bg_report_lang()"/>
+                <t t-call="l10n_bg_distribution.report_cash_order_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_cash_order" model="ir.actions.report">
+        <field name="name">Cash Order</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_bg_distribution.report_cash_order</field>
+        <field name="report_file">l10n_bg_distribution.report_cash_order</field>
+        <field name="print_report_name">(object.payment_type == 'inbound' and 'Cash Receipt Order ' or 'Cash Payment Order ') + (object.bg_cash_order_no or object.name or '')</field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_type">report</field>
+        <field name="domain" eval="[('journal_id.type', '=', 'cash')]"/>
+    </record>
+
+</odoo>

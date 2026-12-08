@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Bulgarian documents carry plain numbers: 6 digits for cash orders,
+             10 digits for the VAT protocols (like invoices). -->
+        <record id="seq_cash_receipt_order" model="ir.sequence">
+            <field name="name">Cash Receipt Order</field>
+            <field name="code">l10n_bg_distribution.cash_receipt_order</field>
+            <field name="padding">6</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_cash_payment_order" model="ir.sequence">
+            <field name="name">Cash Payment Order</field>
+            <field name="code">l10n_bg_distribution.cash_payment_order</field>
+            <field name="padding">6</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_vat_protocol" model="ir.sequence">
+            <field name="name">VAT Protocol (Art. 117 of the VAT Act)</field>
+            <field name="code">l10n_bg_distribution.vat_protocol</field>
+            <field name="padding">10</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

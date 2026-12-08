@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Standard invoice of a Bulgarian company: one "Date of Taxable Event" (set by hand,
+         else the delivery date, else the invoice date) instead of the delivery and taxable
+         supply dates, and the EIK and VAT number of both parties. -->
+    <template id="report_invoice_document" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='informations']/div[@name='taxable_supply_date']" position="attributes">
+            <attribute name="t-if" add="o.country_code != 'BG'" separator=" and "/>
+        </xpath>
+        <xpath expr="//div[@id='informations']/div[@name='delivery_date']" position="attributes">
+            <attribute name="t-if" add="o.country_code != 'BG'" separator=" and "/>
+        </xpath>
+        <xpath expr="//div[@id='informations']/div[@name='due_date']" position="after">
+            <div class="col" t-if="o.country_code == 'BG' and o.bg_taxable_event_date()" name="bg_taxable_event_date">
+                <strong>Date of Taxable Event</strong>
+                <div t-out="o.bg_taxable_event_date()" t-options="{'widget': 'date'}"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[@id='informations']" position="after">
+            <t t-if="o.country_code == 'BG' and o.is_sale_document(include_receipts=True)">
+                <t t-set="bg_supplier" t-value="o.bg_parties()[0]"/>
+                <t t-set="bg_recipient" t-value="o.bg_parties()[1]"/>
+                <table class="table table-sm table-bordered mb-4" name="bg_parties">
+                    <thead>
+                        <tr>
+                            <th class="w-50">Supplier</th>
+                            <th class="w-50">Recipient</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong t-out="bg_supplier.name"/>
+                                <div>EIK: <span t-out="bg_supplier.company_registry or '-'"/></div>
+                                <div>VAT No.: <span t-out="bg_supplier.vat or '-'"/></div>
+                                <div t-if="bg_supplier.bg_mol">MOL: <span t-out="bg_supplier.bg_mol"/></div>
+                            </td>
+                            <td>
+                                <strong t-out="bg_recipient.name"/>
+                                <t t-if="bg_recipient.is_company">
+                                    <div>EIK: <span t-out="bg_recipient.company_registry or '-'"/></div>
+                                    <div>VAT No.: <span t-out="bg_recipient.vat or '-'"/></div>
+                                    <div t-if="bg_recipient.bg_mol">MOL: <span t-out="bg_recipient.bg_mol"/></div>
+                                </t>
+                                <div t-else="">Private individual</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Delivery slip: labels that have no Bulgarian in the stock module get their own terms
+         (translated in this module); the English text stays the same. -->
+    <template id="report_delivery_document" inherit_id="stock.report_delivery_document">
+        <xpath expr="//div[@name='outgoing_delivery_address']/strong" position="replace">
+            <strong>Delivery Address</strong>
+        </xpath>
+        <xpath expr="//div[@name='outgoing_warehouse_address']/strong" position="replace">
+            <strong>Warehouse Address</strong>
+        </xpath>
+        <xpath expr="//div[@name='vendor_address']/strong" position="replace">
+            <strong>Vendor Address</strong>
+        </xpath>
+        <xpath expr="//div[@name='customer_address']/strong" position="replace">
+            <strong>Customer</strong>
+        </xpath>
+        <xpath expr="//div[@name='div_origin']/strong" position="replace">
+            <strong>Order</strong>
+        </xpath>
+        <xpath expr="//div[@name='div_contact']/strong" position="replace">
+            <strong>Contact</strong>
+        </xpath>
+        <xpath expr="//div[@name='div_sched_date']/strong" position="replace">
+            <strong>Shipping Date</strong>
+        </xpath>
+        <xpath expr="//div[@name='div_operator']/strong" position="replace">
+            <strong>Operator:</strong>
+        </xpath>
+        <xpath expr="//th[@name='th_sm_ordered']/strong" position="replace">
+            <strong>Ordered</strong>
+        </xpath>
+        <xpath expr="//span[text()='Remaining quantities not yet delivered:']" position="replace">
+            <span>Remaining quantities not yet delivered:</span>
+        </xpath>
+    </template>
+
+    <!-- "Page 1 / 2" of the standard layout, with a term of this module. -->
+    <template id="external_layout_standard" inherit_id="web.external_layout_standard">
+        <xpath expr="//div[hasclass('o_footer_content')]//div[hasclass('text-nowrap')][@t-if=&quot;report_type == 'pdf'&quot;]" position="replace">
+            <div t-if="report_type == 'pdf'" class="text-nowrap">Page <span class="page"/> / <span class="topage"/></div>
+        </xpath>
+    </template>
+
+</odoo>

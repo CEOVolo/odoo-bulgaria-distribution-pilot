@@ -1,0 +1,1315 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_bg_distribution
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260518\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 13:15+0000\n"
+"PO-Revision-Date: 2026-12-08 13:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: bg\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,print_report_name:l10n_bg_distribution.action_report_cash_book
+msgid "'Cash Book'"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,print_report_name:l10n_bg_distribution.action_report_day_summary
+msgid "'Daily Cash Summary'"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,print_report_name:l10n_bg_distribution.action_report_vat_protocol
+msgid "'VAT Protocol ' + (object.bg_protocol_no or object.name or '')"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,print_report_name:l10n_bg_distribution.action_report_invoice_bg
+msgid ""
+"(object.move_type in ('out_refund', 'in_refund') and 'Credit Note ' or "
+"'Invoice ') + (object.name or '')"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,print_report_name:l10n_bg_distribution.action_report_invoice_bg_copy
+msgid ""
+"(object.move_type in ('out_refund', 'in_refund') and 'Credit Note ' or "
+"'Invoice ') + (object.name or '') + ' (copy)'"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,print_report_name:l10n_bg_distribution.action_report_cash_order
+msgid ""
+"(object.payment_type == 'inbound' and 'Cash Receipt Order ' or 'Cash Payment"
+" Order ') + (object.bg_cash_order_no or object.name or '')"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid ", EIK"
+msgstr ", ЕИК"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid ", VAT No."
+msgstr ", ДДС №"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "<em>No receipts or payments in the period.</em>"
+msgstr "<em>Няма движения за периода.</em>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "<em>Opening balance</em>"
+msgstr "<em>Начално салдо</em>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "<span>No.</span>"
+msgstr "<span>№</span>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "<span>Protocol No.</span>"
+msgstr "<span>Протокол №</span>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<span>Remaining quantities not yet delivered:</span>"
+msgstr "<span>Количества, които още не са доставени:</span>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "<strong>Closing balance</strong>"
+msgstr "<strong>Крайно салдо</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Contact</strong>"
+msgstr "<strong>Лице за контакт</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Customer</strong>"
+msgstr "<strong>Клиент</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+msgid "<strong>Date of Taxable Event</strong>"
+msgstr "<strong>Дата на данъчното събитие</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Delivery Address</strong>"
+msgstr "<strong>Адрес за доставка</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "<strong>Note:</strong>"
+msgstr "<strong>Забележка:</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Operator:</strong>"
+msgstr "<strong>Изготвил:</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Order</strong>"
+msgstr "<strong>Поръчка</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Ordered</strong>"
+msgstr "<strong>Поръчани</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Shipping Date</strong>"
+msgstr "<strong>Дата на експедиция</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "<strong>Total available</strong>"
+msgstr "<strong>ОБЩО налични средства</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "<strong>Total</strong>"
+msgstr "<strong>Общо</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Vendor Address</strong>"
+msgstr "<strong>Адрес на доставчика</strong>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_delivery_document
+msgid "<strong>Warehouse Address</strong>"
+msgstr "<strong>Адрес на склада</strong>"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/report.py:0
+msgid ""
+"A VAT protocol is printed only for posted vendor bills with self-assessed "
+"VAT: %s"
+msgstr "Протокол по чл. 117 от ЗДДС се печата само за осчетоводени фактури на доставчици със самоначислен ДДС: %s"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/report.py:0
+msgid "A cash order is printed only for payments in a cash journal: %s"
+msgstr "Касов ордер се печата само за плащания в касов дневник: %s"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Account"
+msgstr "Сметка"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_account_move_reversal
+msgid "Account Move Reversal"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Address:"
+msgstr "Адрес:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_bg_cash_report_form
+msgid "All cash desks and banks"
+msgstr "Всички каси и банкови сметки"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Amount"
+msgstr "Стойност"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Amount due"
+msgstr "Сума за плащане"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__bg_amount_words
+msgid "Amount in Words"
+msgstr "Сума с думи"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Amount to refund"
+msgstr "Сума за възстановяване"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Amount:"
+msgstr "Сума:"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Art. 140, 146 and 173 of the VAT Act: zero rate"
+msgstr "чл. 140, 146 и 173 от ЗДДС – нулева ставка"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Art. 141 of Directive 2006/112/EC: triangular transaction"
+msgstr "чл. 141 от Директива 2006/112/ЕО – тристранна операция"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_protocol_ground__art163a
+msgid "Art. 163a(2) of the VAT Act: reverse charge"
+msgstr "чл. 163а, ал. 2 от ЗДДС – обратно начисляване"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid ""
+"Art. 21(2) of the VAT Act: place of supply outside Bulgaria, reverse charge"
+msgstr "чл. 21, ал. 2 от ЗДДС – място на изпълнение извън страната, обратно начисляване"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Art. 28 of the VAT Act: export of goods outside the EU"
+msgstr "чл. 28 от ЗДДС – доставка на стоки извън ЕС (износ)"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Art. 38(1) of the VAT Act: exempt supply"
+msgstr "чл. 38, ал. 1 от ЗДДС – освободена доставка"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Art. 53(1) of the VAT Act: intra-Community supply"
+msgstr "чл. 53, ал. 1 от ЗДДС – вътреобщностна доставка"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_protocol_ground__import
+msgid "Art. 57 of the VAT Act: import"
+msgstr "чл. 57 от ЗДДС – внос"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Art. 82(2) of the VAT Act: the tax is charged by the recipient"
+msgstr "чл. 82, ал. 2 от ЗДДС – данъкът се начислява от получателя"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_protocol_ground__service
+msgid ""
+"Art. 82(2)(3) of the VAT Act: service from a supplier established abroad"
+msgstr "чл. 82, ал. 2, т. 3 от ЗДДС – услуга от доставчик, установен извън страната"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_protocol_ground__ica
+msgid ""
+"Art. 84 in connection with Art. 82(2)(3) of the VAT Act: intra-Community "
+"acquisition"
+msgstr "чл. 84 във връзка с чл. 82, ал. 2, т. 3 от ЗДДС – вътреобщностно придобиване"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__bg_annex
+msgid "Attached Documents"
+msgstr "Приложени документи"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Attached documents:"
+msgstr "Приложение:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "Balance"
+msgstr "Салдо"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_payment_method__bank
+msgid "Bank transfer"
+msgstr "По банков път"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Bank:"
+msgstr "Банка:"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__bg_basis
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "Basis"
+msgstr "Основание"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Basis:"
+msgstr "Основание:"
+
+#. module: l10n_bg_distribution
+#: model:res.groups,comment:l10n_bg_distribution.group_credit_stop_release
+msgid ""
+"Can release the credit stop of a customer with overdue invoices or over the "
+"credit limit."
+msgstr "Може да снема кредитния стоп на клиент с просрочени фактури или над кредитния лимит."
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_bg_cash_report_form
+msgid "Cancel"
+msgstr "Отказ"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_payment_method__card
+msgid "Card"
+msgstr "С карта"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_payment_method__cash
+msgid "Cash"
+msgstr "В брой"
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,name:l10n_bg_distribution.action_report_cash_book
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_bg_cash_report_form
+msgid "Cash Book"
+msgstr "Касова книга"
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.act_window,name:l10n_bg_distribution.action_bg_cash_report
+#: model:ir.model,name:l10n_bg_distribution.model_bg_cash_report
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_bg_cash_report_form
+msgid "Cash Book and Daily Cash Summary"
+msgstr "Касова книга и дневен финансов отчет"
+
+#. module: l10n_bg_distribution
+#: model:ir.ui.menu,name:l10n_bg_distribution.menu_bg_cash_report
+msgid "Cash Book and Daily Summary"
+msgstr "Касова книга и дневен отчет"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__journal_ids
+msgid "Cash Desks and Banks"
+msgstr "Каси и банкови сметки"
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,name:l10n_bg_distribution.action_report_cash_order
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_account_payment_form
+msgid "Cash Order"
+msgstr "Касов ордер"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__bg_cash_order_no
+msgid "Cash Order No."
+msgstr "Касов ордер №"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__bg_is_cash
+msgid "Cash Payment"
+msgstr "Плащане в брой"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Cash Payment Order"
+msgstr "Разходен касов ордер"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Cash Receipt Order"
+msgstr "Приходен касов ордер"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_report_l10n_bg_distribution_report_cash_order
+msgid "Cash Receipt and Payment Order"
+msgstr "Приходен и разходен касов ордер"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Cash accounting"
+msgstr "Касова отчетност"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Cash desk / bank account"
+msgstr "Каса / банкова сметка"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Cash desk:"
+msgstr "Каса:"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields.selection,name:l10n_bg_distribution.selection__account_move__bg_payment_method__cod
+msgid "Cash on delivery"
+msgstr "С наложен платеж"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Cashier"
+msgstr "Касиер"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Chief accountant"
+msgstr "Гл. счетоводител"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Closing balance"
+msgstr "Крайно салдо"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Code"
+msgstr "Код"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__company_id
+msgid "Company"
+msgstr "Фирма"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Copy"
+msgstr "Копие"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Country:"
+msgstr "Държава:"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__create_uid
+msgid "Created by"
+msgstr "Създадено от"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__create_date
+msgid "Created on"
+msgstr "Създадено на"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Credit"
+msgstr "Кредит"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Credit Note"
+msgstr "Кредитно известие"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_credit_reason
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_credit_reason
+msgid "Credit Note Reason"
+msgstr "Основание за кредитното известие"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__bg_credit_stop
+#: model:res.groups.privilege,name:l10n_bg_distribution.res_groups_privilege_credit_stop
+msgid "Credit Stop"
+msgstr "Кредитен стоп"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__bg_credit_stop_reason
+msgid "Credit Stop Reason"
+msgstr "Причина за кредитния стоп"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__bg_credit_release_text
+msgid "Credit Stop Release"
+msgstr "Снемане на кредитния стоп"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__bg_credit_release_uid
+msgid "Credit Stop Released By"
+msgstr "Кредитният стоп е снет от"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__bg_credit_release_date
+msgid "Credit Stop Released On"
+msgstr "Кредитният стоп е снет на"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid ""
+"Credit limit %(limit)s: debt %(debt)s + this order %(order)s = %(total)s."
+msgstr "Кредитен лимит %(limit)s: задължения %(debt)s + тази поръчка %(order)s = %(total)s."
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid ""
+"Credit note issued under Art. 115 in connection with Art. 114(1) of the VAT "
+"Act."
+msgstr "Кредитното известие е издадено по чл. 115 във връзка с чл. 114, ал. 1 от ЗДДС."
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid "Credit stop released"
+msgstr "Кредитният стоп е снет"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid "Credit stop released by %(user)s on %(date)s."
+msgstr "Кредитният стоп е снет от %(user)s на %(date)s."
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid "Credit stop released by %s"
+msgstr "Кредитният стоп е снет от %s"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_order_form
+msgid "Credit stop: orders and deliveries for this customer are on hold"
+msgstr "Кредитен стоп: поръчките и доставките за този клиент са спрени"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_res_currency
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,name:l10n_bg_distribution.action_report_day_summary
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_bg_cash_report_form
+msgid "Daily Cash Summary"
+msgstr "Дневен финансов отчет"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "Date"
+msgstr "Дата"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Date of taxable event:"
+msgstr "Дата на данъчното събитие:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Date:"
+msgstr "Дата:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Debit"
+msgstr "Дебит"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/stock_picking.py:0
+msgid ""
+"Delivery %(picking)s is stopped: the customer is on credit stop.\n"
+"\n"
+"%(reason)s"
+msgstr ""
+"Доставка %(picking)s е спряна: клиентът е на кредитен стоп.\n"
+"\n"
+"%(reason)s"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/stock_picking.py:0
+msgid "Delivery Note"
+msgstr "Стокова разписка"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Delivery or invoice date"
+msgstr "Дата на доставката или на фактурата"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Disbursements"
+msgstr "Разход"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Disc."
+msgstr "Отст."
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move_reversal__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_tax__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_report_l10n_bg_distribution_report_cash_order__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_report_l10n_bg_distribution_report_vat_protocol__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_currency__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_partner__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_inventory_adjustment_name__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_picking_type__display_name
+msgid "Display Name"
+msgstr "Име за показване"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "Document"
+msgstr "Документ"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Document on which the tax is charged:"
+msgstr "Документ, по който се начислява данъкът:"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_payment__bg_annex
+msgid "Documents attached to the cash order."
+msgstr "Документи, приложени към касовия ордер."
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Due date:"
+msgstr "Падеж:"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/res_partner.py:0
+msgid "EIK"
+msgstr "ЕИК"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "EIK:"
+msgstr "ЕИК:"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__date_from
+msgid "From"
+msgstr "От"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Goods / Service"
+msgstr "Наименование на стоката/услугата"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/stock_picking.py:0
+msgid "Goods Receipt Note"
+msgstr "Приемателна разписка"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Goods and services of the invoice"
+msgstr "Стоки/услуги по фактурата"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Ground for charging the tax:"
+msgstr "Основание за начисляване на данъка:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Ground for not charging VAT:"
+msgstr "Основание за неначисляване на ДДС:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "IBAN:"
+msgstr "IBAN:"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move_reversal__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_tax__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_report_l10n_bg_distribution_report_cash_order__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_report_l10n_bg_distribution_report_vat_protocol__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_currency__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_partner__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_sale_order__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_inventory_adjustment_name__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_picking__id
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_picking_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_payment__bg_id_document
+msgid ""
+"Identity document of the person who receives the money; printed on the cash "
+"payment order."
+msgstr "Документ за самоличност на лицето, което получава парите; печата се в разходния касов ордер."
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Identity document:"
+msgstr "Документ за самоличност:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "In words:"
+msgstr "Словом:"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/stock_picking.py:0
+msgid "Internal Move"
+msgstr "Вътрешно преместване"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_stock_inventory_adjustment_name
+msgid "Inventory Adjustment Reference / Reason"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_stock_inventory_adjustment_name__inventory_adjustment_name
+msgid "Inventory Reason"
+msgstr "Основание за инвентаризацията"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Invoice"
+msgstr "Фактура"
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,name:l10n_bg_distribution.action_report_invoice_bg
+msgid "Invoice (Bulgarian form)"
+msgstr "Фактура (българска форма)"
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,name:l10n_bg_distribution.action_report_invoice_bg_copy
+msgid "Invoice Copy (Bulgarian form)"
+msgstr "Копие на фактура (българска форма)"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Invoice No.:"
+msgstr "Фактура №:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Invoice date:"
+msgstr "Дата на фактурата:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid ""
+"Invoice issued under Art. 113 of the VAT Act; its requisites follow Art. "
+"114(1) of the VAT Act."
+msgstr "Фактурата е издадена по чл. 113 от ЗДДС; реквизитите ѝ отговарят на чл. 114, ал. 1 от ЗДДС."
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.sale_order_portal_content
+msgid "Invoicing and Shipping Address"
+msgstr "Адрес за фактуриране и доставка"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Issue date:"
+msgstr "Дата на издаване:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Issued by (recipient of the supply):"
+msgstr "Издател (получател по доставката):"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.sale_order_portal_content_sale_stock
+msgid "Last Delivery Orders"
+msgstr "Последни доставки"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__write_uid
+msgid "Last Updated by"
+msgstr "Последно обновено от"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__write_date
+msgid "Last Updated on"
+msgstr "Последно обновено на"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_bg_cash_report__journal_ids
+msgid "Leave empty for all cash desks and bank accounts."
+msgstr "Оставете празно за всички каси и банкови сметки."
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_bank_statement_line__bg_vat_ground
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_move__bg_vat_ground
+msgid ""
+"Legal ground printed when no VAT is charged (Art. 114(1)(12) of the VAT "
+"Act)."
+msgstr "Правното основание, което се печата, когато не се начислява ДДС (чл. 114, ал. 1, т. 12 от ЗДДС)."
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Logo"
+msgstr "Лого"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+msgid "MOL:"
+msgstr "МОЛ:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Manager"
+msgstr "Управител"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_vat_ground
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_vat_ground
+msgid "No-VAT Ground"
+msgstr "Основание за неначисляване на ДДС"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "No."
+msgstr "№"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_bank_statement_line__bg_protocol_no
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_move__bg_protocol_no
+msgid ""
+"Number of the protocol under Art. 117 of the VAT Act, given when the bill is"
+" posted."
+msgstr "Номер на протокола по чл. 117 от ЗДДС, даден при осчетоводяването на фактурата."
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid "Only a user allowed to release the credit stop can do this."
+msgstr "Само потребител с право да снема кредитния стоп може да направи това."
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Opening balance"
+msgstr "Начално салдо"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid ""
+"Order %(order)s is not confirmed: the customer is on credit stop.\n"
+"\n"
+"%(reason)s\n"
+"\n"
+"The button \"Request Release\" asks a user who can release the stop."
+msgstr ""
+"Поръчка %(order)s не е потвърдена: клиентът е на кредитен стоп.\n"
+"\n"
+"%(reason)s\n"
+"\n"
+"Бутонът „Заявка за снемане“ изпраща заявка до потребител, който може да снеме стопа."
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Original"
+msgstr "Оригинал"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid ""
+"Overdue debt %(amount)s: the oldest invoice was due on %(date)s (%(days)s "
+"days ago)."
+msgstr "Просрочени задължения %(amount)s: най-старата фактура е с падеж %(date)s (преди %(days)s дни)."
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.external_layout_standard
+msgid "Page <span class=\"page\"/> / <span class=\"topage\"/>"
+msgstr "Стр. <span class=\"page\"/> / <span class=\"topage\"/>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Page <span class=\"page\"/> of <span class=\"topage\"/>"
+msgstr "Стр. <span class=\"page\"/> от <span class=\"topage\"/>"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Paid in by"
+msgstr "Внесъл сумата"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Paid to:"
+msgstr "Изплатени на:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+msgid "Partner"
+msgstr "Контрагент"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_payment_method
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_payment_method
+msgid "Payment Method (BG)"
+msgstr "Начин на плащане"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Payment method:"
+msgstr "Начин на плащане:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Payment of invoice No."
+msgstr "Плащане по фактура №"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_account_payment
+msgid "Payments"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Period:"
+msgstr "Период:"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_res_company__bg_mol
+#: model:ir.model.fields,help:l10n_bg_distribution.field_res_partner__bg_mol
+#: model:ir.model.fields,help:l10n_bg_distribution.field_res_users__bg_mol
+msgid ""
+"Person legally responsible for the company (MOL). Bulgarian invoices print "
+"it for both parties."
+msgstr "Материално отговорно лице (МОЛ) на фирмата; българските фактури го печатат и за двете страни."
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/stock_inventory.py:0
+msgid "Physical Inventory %(date)s"
+msgstr "Инвентаризация %(date)s"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_stock_picking_type
+msgid "Picking Type"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_place_of_deal
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_place_of_deal
+msgid "Place of the Deal"
+msgstr "Място на сделката"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Place of the deal:"
+msgstr "Място на сделката:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Prepared by"
+msgstr "Изготвил"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Prepared by:"
+msgstr "Съставил:"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_bank_statement_line__bg_payment_method
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_move__bg_payment_method
+msgid ""
+"Printed on the Bulgarian invoice. Follows the journal of the actual payment:"
+" a cash journal gives Cash, any other journal Bank transfer."
+msgstr "Печата се в българската фактура. Следва дневника на плащането: касов дневник дава „В брой“, всеки друг – „По банков път“."
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_bank_statement_line__bg_place_of_deal
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_move__bg_place_of_deal
+msgid "Printed on the Bulgarian invoice; the city of the company by default."
+msgstr "Печата се в българската фактура; по подразбиране градът на фирмата."
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+msgid "Private individual"
+msgstr "Физическо лице"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_protocol_ground
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_protocol_ground
+msgid "Protocol Ground"
+msgstr "Основание за протокола"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Quantity"
+msgstr "Количество"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Rate"
+msgstr "Ставка"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Reason:"
+msgstr "Основание:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_book_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_day_summary_document
+msgid "Receipts"
+msgstr "Приход"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Received by"
+msgstr "Получил сумата"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Received by:"
+msgstr "Получил:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+msgid "Received from:"
+msgstr "Приети от:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+msgid "Recipient"
+msgstr "Получател"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_payment__bg_id_document
+msgid "Recipient ID Document"
+msgstr "Документ за самоличност на получателя"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.sale_order_portal_template
+msgid "Reject This Quotation"
+msgstr "Отхвърляне на офертата"
+
+#. module: l10n_bg_distribution
+#: model:res.groups,name:l10n_bg_distribution.group_credit_stop_release
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_order_form
+msgid "Release Credit Stop"
+msgstr "Снемане на кредитния стоп"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid "Release the credit stop of %s"
+msgstr "Снемете кредитния стоп на %s"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_order_form
+msgid "Request Release"
+msgstr "Заявка за снемане"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/sale_order.py:0
+msgid "Request sent: %s has an activity to release the credit stop."
+msgstr "Заявката е изпратена: %s има задача да снеме кредитния стоп."
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_company__bg_mol
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_partner__bg_mol
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_res_users__bg_mol
+msgid "Responsible Person (MOL)"
+msgstr "Материално отговорно лице (МОЛ)"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.sale_order_portal_content
+msgid "Sale Information"
+msgstr "Информация за поръчката"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_is_reverse_charge
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_is_reverse_charge
+msgid "Self-assessed VAT"
+msgstr "Самоначислен ДДС"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+msgid "Supplier"
+msgstr "Доставчик"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Supplier:"
+msgstr "Доставчик:"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Supply"
+msgstr "Доставка"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_account_tax
+msgid "Tax"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "Tax base"
+msgstr "Данъчна основа"
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/res_partner.py:0
+msgid ""
+"The EIK %(eik)s of %(partner)s is not valid: it must have 9 digits (13 for a"
+" branch) and a correct check digit."
+msgstr "ЕИК %(eik)s на %(partner)s не е валиден: трябва да има 9 цифри (13 за клон) и вярна контролна цифра."
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/res_partner.py:0
+msgid ""
+"The VAT number %(vat)s of %(partner)s does not match its EIK %(eik)s: the "
+"VAT number of a Bulgarian company is BG followed by the EIK."
+msgstr "ДДС номерът %(vat)s на %(partner)s не съответства на ЕИК %(eik)s: ДДС номерът на българска фирма е BG, последвано от ЕИК."
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_sale_order__bg_credit_stop
+msgid ""
+"The customer has overdue invoices or goes over the credit limit with this "
+"order: only a user allowed to release the credit stop can confirm it."
+msgstr "Клиентът има просрочени фактури или с тази поръчка надхвърля кредитния лимит: само потребител с право да снема кредитния стоп може да я потвърди."
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_order_form
+msgid ""
+"The customer is on credit stop. Release the stop on your responsibility?"
+msgstr "Клиентът е на кредитен стоп. Да се снеме ли стопът на ваша отговорност?"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid ""
+"The tax charged is entered in the sales ledger and, in the same tax period, "
+"deducted as tax credit in the purchase ledger."
+msgstr "Начисленият данък се включва в дневника за продажбите и в същия данъчен период се ползва като данъчен кредит в дневника за покупките."
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_bg_cash_report__date_to
+msgid "To"
+msgstr "До"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "To invoice No."
+msgstr "Към фактура №"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Unit"
+msgstr "Мярка"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "Unit Price"
+msgstr "Ед. цена"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_cash_order_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_document
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "VAT No.:"
+msgstr "ДДС №:"
+
+#. module: l10n_bg_distribution
+#: model:ir.actions.report,name:l10n_bg_distribution.action_report_vat_protocol
+msgid "VAT Protocol (Art. 117)"
+msgstr "Протокол по чл. 117 от ЗДДС"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_bank_statement_line__bg_protocol_no
+#: model:ir.model.fields,field_description:l10n_bg_distribution.field_account_move__bg_protocol_no
+msgid "VAT Protocol No."
+msgstr "Протокол по чл. 117 №"
+
+#. module: l10n_bg_distribution
+#: model:ir.model,name:l10n_bg_distribution.model_report_l10n_bg_distribution_report_vat_protocol
+msgid "VAT Protocol under Art. 117 of the VAT Act"
+msgstr "Протокол по чл. 117 от ЗДДС"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "VAT charged"
+msgstr "Начислен ДДС"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "VAT not charged"
+msgstr "ДДС не се начислява"
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_bank_statement_line__bg_is_reverse_charge
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_move__bg_is_reverse_charge
+msgid ""
+"Vendor bill with a tax the company charges and deducts itself: it needs a "
+"protocol under Art. 117 of the VAT Act."
+msgstr "Фактура на доставчик с данък, който фирмата сама начислява и приспада: изисква протокол по чл. 117 от ЗДДС."
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_payment__bg_basis
+msgid "What the money is for; printed on the cash order."
+msgstr "За какво са парите; печата се в касовия ордер."
+
+#. module: l10n_bg_distribution
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_bank_statement_line__bg_credit_reason
+#: model:ir.model.fields,help:l10n_bg_distribution.field_account_move__bg_credit_reason
+msgid ""
+"Why the invoiced amount is reduced (Art. 115 of the VAT Act); printed on the"
+" credit note."
+msgstr "Защо се намалява фактурираната сума (чл. 115 от ЗДДС); печата се в кредитното известие."
+
+#. module: l10n_bg_distribution
+#. odoo-python
+#: code:addons/l10n_bg_distribution/models/account_move.py:0
+msgid "Zero rate under the VAT Act"
+msgstr "Нулева ставка по ЗДДС"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_account_payment_form
+msgid "e.g. ID card No. ..."
+msgstr "напр. лична карта № ..."
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_account_payment_form
+msgid "e.g. Payment of invoice 0000000012"
+msgstr "напр. Плащане по фактура 0000000012"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.view_move_form
+msgid "e.g. returned goods"
+msgstr "напр. върнати стоки"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_invoice_bg_document
+msgid "of"
+msgstr "от"
+
+#. module: l10n_bg_distribution
+#: model_terms:ir.ui.view,arch_db:l10n_bg_distribution.report_vat_protocol_document
+msgid "under Art. 117(2) of the VAT Act"
+msgstr "по чл. 117, ал. 2 от ЗДДС"

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Daily cash summary: the money of the company at the end of the day, per cash desk
+         and bank account. -->
+    <template id="report_day_summary_document">
+        <t t-set="doc" t-value="doc.with_context(lang=lang)"/>
+        <t t-set="company" t-value="doc.company_id"/>
+        <t t-set="currency" t-value="company.currency_id"/>
+        <t t-set="rows" t-value="doc.bg_summary_rows()"/>
+        <t t-call="web.basic_layout">
+            <div class="page" style="font-size: 13px;">
+                <div class="text-center mb-3">
+                    <h4 class="m-0" style="text-transform: uppercase;">Daily Cash Summary</h4>
+                    <div><strong t-out="company.name"/></div>
+                    <div>EIK: <span t-out="company.company_registry or '-'"/></div>
+                    <div t-if="doc.date_from == doc.date_to">
+                        Date: <span t-out="doc.date_to" t-options="{'widget': 'date'}"/>
+                    </div>
+                    <div t-else="">
+                        Period: <span t-out="doc.date_from" t-options="{'widget': 'date'}"/><span t-out="' - '"/><span t-out="doc.date_to" t-options="{'widget': 'date'}"/>
+                    </div>
+                </div>
+
+                <table class="table table-sm" style="border: 1px solid #000;">
+                    <thead>
+                        <tr>
+                            <th style="background-color: #f8f9fa;">Cash desk / bank account</th>
+                            <th style="background-color: #f8f9fa;">Account</th>
+                            <th class="text-end" style="background-color: #f8f9fa;">Opening balance</th>
+                            <th class="text-end" style="background-color: #f8f9fa;">Receipts</th>
+                            <th class="text-end" style="background-color: #f8f9fa;">Disbursements</th>
+                            <th class="text-end" style="background-color: #f8f9fa;">Closing balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="rows" t-as="row">
+                            <td t-out="row['journal'].name"/>
+                            <td t-out="row['journal'].default_account_id.code"/>
+                            <td class="text-end" t-out="row['opening']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            <td class="text-end" t-out="row['debit']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            <td class="text-end" t-out="row['credit']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            <td class="text-end">
+                                <strong t-out="row['closing']" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr style="border-top: 2px solid #000;">
+                            <td colspan="2"><strong>Total available</strong></td>
+                            <td class="text-end">
+                                <strong t-out="sum(row['opening'] for row in rows)" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            </td>
+                            <td class="text-end">
+                                <strong t-out="sum(row['debit'] for row in rows)" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            </td>
+                            <td class="text-end">
+                                <strong t-out="sum(row['credit'] for row in rows)" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            </td>
+                            <td class="text-end">
+                                <strong t-out="sum(row['closing'] for row in rows)" t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <div class="row mt-5">
+                    <div class="col-6">
+                        <div style="border-top: 1px solid #000; padding-top: 3px;">Prepared by</div>
+                    </div>
+                    <div class="col-6">
+                        <div style="border-top: 1px solid #000; padding-top: 3px;">Manager</div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_day_summary">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="lang" t-value="doc.bg_report_lang()"/>
+                <t t-call="l10n_bg_distribution.report_day_summary_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_day_summary" model="ir.actions.report">
+        <field name="name">Daily Cash Summary</field>
+        <field name="model">bg.cash.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_bg_distribution.report_day_summary</field>
+        <field name="report_file">l10n_bg_distribution.report_day_summary</field>
+        <field name="print_report_name">'Daily Cash Summary'</field>
+    </record>
+
+</odoo>
